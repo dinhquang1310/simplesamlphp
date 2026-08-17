@@ -222,7 +222,7 @@ class Ticket extends Source
             $body = json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
         } catch (JsonException $e) {
             Logger::error('LiteLMS SSO consume request could not be encoded.');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(225).');
         }
 
         $consumeUrl = $instance['consume_url'];
@@ -259,19 +259,19 @@ class Ticket extends Source
             $content = $response->getContent(false);
         } catch (TransportExceptionInterface $e) {
             Logger::warning('LiteLMS SSO consume request failed for source ' . $source . '.');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(262).');
         }
 
         if ($status < 200 || $status >= 300) {
             Logger::warning('LiteLMS SSO consume request was rejected for source ' . $source . ' (HTTP ' . $status . ').');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(267).');
         }
 
         try {
             $responsePayload = json_decode($content, true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $e) {
             Logger::warning('LiteLMS SSO consume response was not valid JSON for source ' . $source . '.');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(274).');
         }
 
         if (
@@ -281,7 +281,7 @@ class Ticket extends Source
             || !is_array($responsePayload['data'])
         ) {
             Logger::warning('LiteLMS SSO consume response was invalid for source ' . $source . '.');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(284).');
         }
 
         Logger::info('LiteLMS SSO consume request succeeded for source ' . $source . '.');
@@ -298,7 +298,7 @@ class Ticket extends Source
         foreach ($requiredStringFields as $field) {
             if (!isset($data[$field]) || !is_string($data[$field]) || trim($data[$field]) === '') {
                 Logger::warning('LiteLMS SSO received an invalid identity payload for source ' . $source . '.');
-                throw new Error\Exception('LMS SSO authentication failed.');
+                throw new Error\Exception('LMS SSO authentication failed(301).');
             }
         }
 
@@ -310,13 +310,13 @@ class Ticket extends Source
             || !is_array($data['groups'])
         ) {
             Logger::warning('LiteLMS SSO received an invalid identity payload for source ' . $source . '.');
-            throw new Error\Exception('LMS SSO authentication failed.');
+            throw new Error\Exception('LMS SSO authentication failed(313).');
         }
 
         foreach ($data['groups'] as $group) {
             if (!is_string($group) || trim($group) === '') {
                 Logger::warning('LiteLMS SSO received an invalid identity payload for source ' . $source . '.');
-                throw new Error\Exception('LMS SSO authentication failed.');
+                throw new Error\Exception('LMS SSO authentication failed(319).');
             }
         }
     }
