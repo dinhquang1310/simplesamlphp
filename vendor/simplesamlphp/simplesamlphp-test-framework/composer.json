@@ -1,0 +1,56 @@
+{
+    "name": "simplesamlphp/simplesamlphp-test-framework",
+    "description": "Test framework for SimpleSAMLphp and related repositories ",
+    "type": "project",
+    "keywords": ["test-framework"],
+    "license": "LGPL-2.1-or-later",
+    "authors": [
+        {
+            "name": "Tim van Dijen",
+            "email": "tvdijen@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "SimpleSAML\\TestUtils\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SimpleSAML\\TestUtils\\": "src/",
+            "SimpleSAML\\Test\\TestUtils\\": "tests/src/"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "ext-curl": "*",
+
+        "icanhazstring/composer-unused": "^0.9",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-mockery": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^12.3 || ^13.0",
+        "psr/log": "^3.0",
+        "slevomat/coding-standard": "^8.25",
+        "squizlabs/php_codesniffer": "^4.0",
+        "symfony/phpunit-bridge": "^8.0",
+        "twig/twig": "~3.23"
+    },
+    "require-dev": {
+        "simplesamlphp/simplesamlphp": "^2.5"
+    },
+    "support": {
+        "issues": "https://github.com/simplesamlphp/simplesamlphp-test-framework/issues",
+        "source": "https://github.com/simplesamlphp/simplesamlphp-test-framework"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true,
+            "simplesamlphp/composer-module-installer": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true,
+            "phpstan/extension-installer": true,
+            "simplesamlphp/composer-xmlprovider-installer": true
+        }
+    }
+}
