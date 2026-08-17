@@ -577,7 +577,8 @@ $config = [
         'core' => true,
         'admin' => true,
         'saml' => true,
-		'exampleauth' => true,
+        'exampleauth' => true,
+        'litelms' => true,
     ],
 
     /*************************************

@@ -27,6 +27,7 @@ $metadata['https://wiki.litelms.com/saml2/metadata'] = [
         'uid',
         'email',
         'username',
+        'displayName',
         'groups',
     ],
 ];

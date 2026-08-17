@@ -33,4 +33,31 @@ $config = [
         ],
     ],
 
+    /*
+     * One-time LMS ticket authentication for the BookStack IdP flow.
+     *
+     * Keep the instance registry server-side. In particular, never accept a
+     * consume URL, client id, or shared secret from the browser.
+     */
+    'litelms-ticket' => [
+        'litelms:Ticket',
+
+        'audience' => 'bookstack',
+        'bookstack_url' => 'https://wiki.litelms.com',
+        'pending_context_ttl' => 60,
+
+        'instances' => [
+            'ae2' => [
+                'consume_url' => 'https://api.ae2.litelms.com/api/sso/consume-idp-ticket',
+                'client_id' => 'ae2',
+                'shared_secret' => '7fdc956afb00aff61544a40ac28f4f20fa772092f7752d2ab456086ef1c03dc2',//config SSO_SHARED_SECRET trong LMS AE2
+            ],
+            'cognify' => [
+                'consume_url' => 'https://api.cognify.vn/api/sso/consume-idp-ticket',
+                'client_id' => 'cognify',
+                'shared_secret' => '7fdc956afb00aff61544a40ac28f4f20fa772092f7752d2ab456086ef1c03dc2',//config SSO_SHARED_SECRET trong LMS Cognify
+            ],
+        ],
+    ],
+
 ];
