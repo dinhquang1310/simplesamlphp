@@ -273,7 +273,7 @@ class Ticket extends Source
                         '. Error: ' .
                         $e->getMessage()
                     );
-            throw new Error\Exception('LMS SSO authentication failed(262).');
+            throw new Error\Exception('LMS SSO authentication failed(262). '.$e->getMessage());
         }
 
         if ($status < 200 || $status >= 300) {
