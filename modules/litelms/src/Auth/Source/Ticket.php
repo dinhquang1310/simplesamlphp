@@ -238,6 +238,14 @@ class Ticket extends Source
         ]);
         $signature = hash_hmac('sha256', $canonical, $instance['shared_secret']);
 
+        Logger::warning('LiteLMS SSO consume request sent for source ' . $source . '.');
+        Logger::warning(
+            'LiteLMS SSO consume request sent for source ' .
+            $source .
+            '. Signature: ' .
+            $signature .
+            ". path: $path"
+        );
         try {
             $client = (new Utils\HTTP())->createHttpClient([
                 'timeout' => 5,
@@ -259,6 +267,12 @@ class Ticket extends Source
             $content = $response->getContent(false);
         } catch (TransportExceptionInterface $e) {
             Logger::warning('LiteLMS SSO consume request failed for source ' . $source . '.');
+            Logger::warning(
+                        'LiteLMS SSO consume request failed for source ' .
+                        $source .
+                        '. Error: ' .
+                        $e->getMessage()
+                    );
             throw new Error\Exception('LMS SSO authentication failed(262).');
         }
 
