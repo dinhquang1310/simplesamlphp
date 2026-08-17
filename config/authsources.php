@@ -48,12 +48,12 @@ $config = [
 
         'instances' => [
             'ae2' => [
-                'consume_url' => 'https://api.ae2.litelms.com/api/sso/consume-idp-ticket',
+                'consume_url' => 'https://ae2api.litelms.com/api/sso/consume-idp-ticket',
                 'client_id' => 'ae2',
                 'shared_secret' => '7fdc956afb00aff61544a40ac28f4f20fa772092f7752d2ab456086ef1c03dc2',//config SSO_SHARED_SECRET trong LMS AE2
             ],
             'cognify' => [
-                'consume_url' => 'https://api.cognify.vn/api/sso/consume-idp-ticket',
+                'consume_url' => 'https://cognify.vn/api/sso/consume-idp-ticket',
                 'client_id' => 'cognify',
                 'shared_secret' => '7fdc956afb00aff61544a40ac28f4f20fa772092f7752d2ab456086ef1c03dc2',//config SSO_SHARED_SECRET trong LMS Cognify
             ],
