@@ -1,0 +1,8 @@
+---
+
+litelms-start:
+  path: /start
+  defaults: {
+    _controller: 'SimpleSAML\Module\litelms\Controller\Start::start'
+  }
+  methods: [GET]
